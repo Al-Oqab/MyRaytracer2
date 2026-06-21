@@ -51,4 +51,10 @@ public class Sphere implements SceneObject {
     public Vector3D getNormal(Vector3D hitPoint) {
         return hitPoint.sub(center).mul(1.0 / radius);
     }
+
+    @Override
+    public boolean isInside(Vector3D p) {
+        Vector3D d = p.sub(center);
+        return d.dot(d) < radius * radius; // |p - c|^2 < r^2
+    }
 }

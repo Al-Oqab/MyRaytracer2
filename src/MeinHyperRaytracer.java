@@ -19,8 +19,12 @@ public class MeinHyperRaytracer {
         // --- Szene: alles sind SceneObjects, egal ob Sphere oder Quadric ---
         List<SceneObject> scene = new ArrayList<>();
 
-        // 1) Kugel aus Aufgabe 1 (laeuft jetzt ueber die Schnittstelle)
-        scene.add(new Sphere(new Vector3D(0, 0, 5), 0.8, new Material(new Vector3D(1, 0, 0))));
+        // 1) CSG-DIFFERENZ: rote Kugel minus gelbe Kugel -> "Biss" herausgeschnitten
+        SceneObject apfel = Quadric.sphere(new Vector3D(0, 0, 5), 1.0,
+                new Material(new Vector3D(1.0, 0.1, 0.1)));
+        SceneObject biss  = Quadric.sphere(new Vector3D(0.85, 0.85, 4.2), 0.7,
+                new Material(new Vector3D(1.0, 0.9, 0.2))); // gelb -> sichtbar in der Hoehlung
+        scene.add(new CSG(CSG.Op.DIFFERENCE, apfel, biss));
 
         // 2) Kugel als transformierte Quadrik (Einheitskugel skaliert + verschoben)
         scene.add(Quadric.sphere(new Vector3D(2, 1, 8), 1.0, new Material(new Vector3D(0, 1, 0))));
