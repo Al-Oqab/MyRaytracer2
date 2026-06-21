@@ -23,6 +23,11 @@ public class Vector3D {
         return new Vector3D(this.x * s, this.y * s, this.z * s);
     }
 
+    // komponentenweise Multiplikation (fuer Farben pro Kanal: R*R, G*G, B*B)
+    public Vector3D mul(Vector3D v) {
+        return new Vector3D(this.x * v.x, this.y * v.y, this.z * v.z);
+    }
+
     // الضرب النقطي (Dot Product): حجر الأساس لحساب الإضاءة
     public double dot(Vector3D v) {
         return this.x * v.x + this.y * v.y + this.z * v.z;
@@ -46,11 +51,5 @@ public class Vector3D {
     public Vector3D normalize() {
         double mag = magnitude();
         return (mag > 0) ? this.mul(1.0 / mag) : this;
-    }
-
-    // ضرب عنصري (Component-wise multiplication)
-    // ضروري للعمليات الحسابية في PBR (الضرب الأسطري للألوان)
-    public Vector3D mul(Vector3D v) {
-        return new Vector3D(this.x * v.x, this.y * v.y, this.z * v.z);
     }
 }
